@@ -41,7 +41,7 @@ always @ (*) begin
     2'b10: begin ACC_after = ACC + (~m_reg) + 1 ; end
     default : begin ACC_after = ACC; end
     endcase
-    {ACC_next,q_next,q1_next} =$signed({ACC_after, q_reg, q1_reg}) >>> 1;
+    {ACC_next,q_next,q1_next} ={ACC_after[N],ACC_after, q_reg, q1_reg} >>> 1;
     if (counter == 1) begin
         out_next = {ACC_next[N-1:0],q_next};
         counter_next = 0;
